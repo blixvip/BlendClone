@@ -18,7 +18,7 @@ compare the render side by side, refine it in plain English, and export the `.bl
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
-🛠 **Built in the open** — 6 contributors · 14 good first issues · we review PRs within 24h → [start here](https://github.com/blixvip/BlendClone/issues/14)
+🛠 **Built in the open** — 6 contributors · 13 good first issues · we review PRs within 24h → [start here](https://github.com/blixvip/BlendClone/issues/14)
 
 </div>
 
@@ -224,7 +224,18 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — its "Your first PR in 10 minutes" sec
 
 Thank you to everyone who has contributed to BlendClone! New here? Read [CONTRIBUTING.md](CONTRIBUTING.md) and pick a [good first issue](https://github.com/blixvip/BlendClone/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
+<!-- contributors:start -->
+Everyone outside the core team who has had a pull request merged, most merged PRs first. Thank you all. 🙏
+
+| | Contributor | PRs | What they shipped |
+| --- | --- | ---: | --- |
+| <img src="https://github.com/viwe-monai.png?size=64" width="32" height="32" alt=""> | [@viwe-monai](https://github.com/viwe-monai) | 2 | [#19](https://github.com/blixvip/BlendClone/pull/19) Tolerate a missing created field in job.json<br>[#20](https://github.com/blixvip/BlendClone/pull/20) Skip FFmpeg-dependent tests when ffmpeg/ffprobe are absent (#1) |
+| <img src="https://github.com/jay23606.png?size=64" width="32" height="32" alt=""> | [@jay23606](https://github.com/jay23606) | 2 | [#30](https://github.com/blixvip/BlendClone/pull/30) Kill owned Blender worker when terminate is ignored<br>[#31](https://github.com/blixvip/BlendClone/pull/31) Mark the open project in the sidebar with aria-current |
+| <img src="https://github.com/Hluii.png?size=64" width="32" height="32" alt=""> | [@Hluii](https://github.com/Hluii) | 1 | [#40](https://github.com/blixvip/BlendClone/pull/40) Add tests for media.validate_url (allow-list and private-addres… |
+| <img src="https://github.com/Mr-Neutr0n.png?size=64" width="32" height="32" alt=""> | [@Mr-Neutr0n](https://github.com/Mr-Neutr0n) | 1 | [#37](https://github.com/blixvip/BlendClone/pull/37) Pick the newest Blender install by version number, not by st |
+
 <a href="https://github.com/blixvip/BlendClone/graphs/contributors"><img src="https://contrib.rocks/image?repo=blixvip/BlendClone" alt="Contributors" /></a>
+<!-- contributors:end -->
 
 ---
 
