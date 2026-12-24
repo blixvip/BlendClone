@@ -113,3 +113,15 @@ def test_final_resumes_saved_plan_without_new_model_calls(tmp_path, monkeypatch)
     assert result['artifacts']['video'].startswith('runs/')
     assert (folder / result['artifacts']['project']).is_file()
     worker.shutdown()
+
+
+def test_review_timestamps_keep_every_shot_under_the_cap():
+    from types import SimpleNamespace
+    from app.pipeline import review_timestamps
+    meta = dict(duration=60, fps=24)
+    shots = [SimpleNamespace(start=i * 5, end=(i + 1) * 5) for i in range(12)]
+    result = review_timestamps(SimpleNamespace(shots=shots), meta)
+    assert len(result) <= 24, result
+    for shot in shots:
+        assert any(shot.start <= time <= shot.end for time in result), (shot.start, shot.end, result)
+
