@@ -1,4 +1,5 @@
 import io
+import pytest
 from fastapi.testclient import TestClient
 from app.server import create_app
 
@@ -67,6 +68,19 @@ def test_render_uses_saved_preview_and_selected_quality(tmp_path, monkeypatch):
         response = c.post(f'/api/jobs/{job["id"]}/render', headers={'X-BlendRemake': '1'}, json={'quality': 'final'})
         assert response.status_code == 200, response.text
         assert response.json()['quality'] == 'final'
+        assert submitted == [(job['id'], {'final': True})]
+
+
+@pytest.mark.parametrize('status', ['failed', 'cancelled'])
+def test_retry_resumes_final_render_when_resume_phase_is_final(tmp_path, monkeypatch, status):
+    with client(tmp_path) as c:
+        store = c.app.state.store
+        job = store.create(dict(title='Interrupted render'))
+        store.update(job['id'], status=status, resume_phase='final')
+        submitted = []
+        monkeypatch.setattr(c.app.state.pipeline, 'submit', lambda job_id, **options: submitted.append((job_id, options)))
+        response = c.post(f'/api/jobs/{job["id"]}/retry', headers={'X-BlendRemake': '1'})
+        assert response.status_code == 200, response.text
         assert submitted == [(job['id'], {'final': True})]
 
 
