@@ -38,7 +38,7 @@
           <div class="settings">
             <div class="section-heading"><h2>The remake</h2><span>02 / SETUP</span></div>
             <p class="settings-intro">Rebuild up to 60 seconds. Compare still previews and give corrections before rendering the full video.</p>
-            <div class="time-fields"><div><label for="start">Start at <span>seconds</span></label><input id="start" name="start" type="number" min="0" max="86400" step="0.1" value="0" required></div><div><label for="duration">Length <span>seconds</span></label><input id="duration" name="duration" type="number" min="0.25" max="60" step="0.01" value="8" required></div></div>
+            <div class="time-fields"><div><label for="start">Start at <span>seconds</span></label><input id="start" name="start" type="number" min="0" max="86400" step="any" value="0" required></div><div><label for="duration">Length <span>seconds</span></label><input id="duration" name="duration" type="number" min="0.25" max="60" step="any" value="8" required></div></div>
             <label for="quality">Final render quality</label><select id="quality" name="quality"><option value="draft">Draft · 432p / faster iteration</option><option value="standard">Standard · 720p / more detail</option><option value="final">Final · reference resolution / full detail</option></select>
             <label class="check-row"><input id="preview-first" name="preview_first" type="checkbox" checked><span>Preview before final render<small>Pause for your corrections before rendering</small></span></label>
             <label class="check-row"><input id="review" name="review" type="checkbox" checked><span>Compare and refine<small>One Astra review of rendered frames</small></span></label>
