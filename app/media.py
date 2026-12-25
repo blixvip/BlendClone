@@ -49,6 +49,18 @@ def download(url, dest, cancel):
         raise ValueError('Video exceeds 250 MB.')
 
 
+def frame_rate(video):
+    # ffprobe reports "0/0" for streams without frame-rate metadata; treat that as missing.
+    for key in ('avg_frame_rate', 'r_frame_rate'):
+        try:
+            rate = float(Fraction(video.get(key) or '0/0'))
+        except (ValueError, ZeroDivisionError):
+            continue
+        if math.isfinite(rate) and 1 <= rate <= 240:
+            return rate
+    return 24.0
+
+
 def probe(path):
     try:
         data = json.loads(run(['ffprobe', '-v', 'error', '-protocol_whitelist', 'file,pipe',
@@ -58,9 +70,7 @@ def probe(path):
         width, height = int(video['width']), int(video['height'])
         if not math.isfinite(duration) or duration <= 0 or min(width, height) < 2 or max(width, height) > 8192:
             raise ValueError()
-        rate=float(Fraction(video.get('avg_frame_rate') or '24'))
-        if not math.isfinite(rate) or not 1 <= rate <= 240:raise ValueError()
-        return dict(duration=duration, width=width, height=height, fps=rate, audio=any(s['codec_type'] == 'audio' for s in data['streams']))
+        return dict(duration=duration, width=width, height=height, fps=frame_rate(video), audio=any(s['codec_type'] == 'audio' for s in data['streams']))
     except (RuntimeError, KeyError, ValueError, ZeroDivisionError, StopIteration) as error:
         raise ValueError('Could not read this video. Upload a valid MP4, MOV, or WebM.') from error
 
