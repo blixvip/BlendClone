@@ -39,6 +39,32 @@ def preview_pairs(folder, attempt, times, previews):
     return pairs
 
 
+def review_timestamps(plan, meta, limit=24):
+    """Sample each shot at 12%, 50% and 88%, keeping at least one sample per shot under the limit."""
+    last = meta['duration'] - 1 / meta.get('fps', 24)
+
+    def at(shot, fraction):
+        return round(min(last, shot.start + (shot.end - shot.start) * fraction), 4)
+
+    def spread(items, count):
+        if count >= len(items):
+            return list(items)
+        if count <= 0:
+            return []
+        if count == 1:
+            return [items[len(items) // 2]]
+        return [items[round(index * (len(items) - 1) / (count - 1))] for index in range(count)]
+
+    candidates = sorted({at(shot, fraction) for shot in plan.shots for fraction in (.12, .5, .88)})
+    if len(candidates) <= limit:
+        return candidates
+    midpoints = sorted({at(shot, .5) for shot in plan.shots})
+    if len(midpoints) >= limit:
+        return spread(midpoints, limit)
+    others = sorted(set(candidates) - set(midpoints))
+    return sorted(midpoints + spread(others, limit - len(midpoints)))
+
+
 class Pipeline:
     def __init__(self, store):
         self.store = store
@@ -151,8 +177,7 @@ class Pipeline:
             progress('Astra is reconstructing the scene', 24)
             plan = ai.generate(folder, meta, images, job.get('brief', ''), cancel, previous=plan, observations=observations)
         brief = job.get('brief', '')
-        review_times = sorted(set(round(min(meta['duration'] - 1 / meta.get('fps', 24), shot.start + (shot.end - shot.start) * fraction), 4)
-                                  for shot in plan.shots for fraction in (.12, .5, .88)))[:24]
+        review_times = review_timestamps(plan, meta)
         attempt = self.attempt(folder)
         progress('Blender is building preview frames', 40, **self.plan_fields(plan))
         try:
