@@ -121,6 +121,17 @@ def test_cancellation_while_waiting_raises_and_closes_owned_child(tmp_path, fake
     assert instance.log.closed
 
 
+def test_failed_startup_removes_its_run_folder(tmp_path, fake_children, monkeypatch):
+    def missing_blender():
+        raise ValueError('Blender is missing. Install Blender 5.1 or set BLENDER_PATH.')
+
+    monkeypatch.setattr(worker, 'blender_binary', missing_blender)
+    with pytest.raises(ValueError, match='Blender is missing'):
+        worker.BlenderWorker(tmp_path / 'scene.blend', tmp_path, threading.Event())
+    leftovers = [path for path in tmp_path.iterdir() if path.is_dir()]
+    assert not leftovers, f'run folder left behind: {leftovers}'
+
+
 def test_close_kills_owned_child_when_terminate_is_ignored(tmp_path, fake_children):
     instance = worker.BlenderWorker(tmp_path / 'scene.blend', tmp_path, threading.Event())
     child = fake_children[0]
