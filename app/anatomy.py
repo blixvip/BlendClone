@@ -195,13 +195,22 @@ def splinter(seed):
 BUILDERS={'skin_section':skin_section,'skin_surface':skin_surface,'finger':finger,'hand':hand,'tweezers':tweezers,'splinter':splinter}
 
 
+def child_id(parent,name,used):
+    # Trim the parent's part, never the child's: the end of the name tells siblings apart.
+    tail='_'+name;number=2
+    while (result:=parent[:60-len(tail)]+tail) in used:
+        tail=f'_{number}_{name}';number+=1
+    used.add(result)
+    return result
+
+
 def expand_assets(plan):
     result=plan.model_copy(deep=True)
     known={m.id for m in result.materials}
     for material in palette():
         if material.id not in known:result.materials.append(material)
     for shot in result.shots:
-        expanded=[]
+        expanded=[];used={obj.id for obj in shot.objects}
         for obj in shot.objects:
             if obj.kind!='asset':
                 expanded.append(obj);continue
@@ -210,7 +219,7 @@ def expand_assets(plan):
             expanded.append(root)
             for child in BUILDERS[obj.asset](obj.seed):
                 deformable=child.kind=='mesh' and child.id.startswith('skin_')
-                child.id=(obj.id+'_'+child.id)[:60]
+                child.id=child_id(obj.id,child.id,used)
                 child.parent=obj.id
                 if deformable:
                     child.shapes=[s.model_copy(deep=True) for s in obj.shapes]
