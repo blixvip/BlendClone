@@ -186,6 +186,8 @@ def create_app(data_root=None, *, start_jobs=True):
 
     @app.post('/api/jobs/{job_id}/retry')
     def retry_job(job_id: str):
+        if get_job(job_id).get('resume_phase') == 'final':
+            return submit_job(job_id, final=True)
         return submit_job(job_id)
 
     @app.post('/api/jobs/{job_id}/revise')
