@@ -1,6 +1,7 @@
 """Own one hidden persistent Blender process and exchange validated render requests."""
 import json
 import os
+import shutil
 import subprocess
 import time
 import uuid
@@ -24,7 +25,8 @@ class BlenderWorker:
                 stdin=subprocess.PIPE, stdout=self.log, stderr=subprocess.STDOUT,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
         except BaseException:
-            self.log.close()
+            self.log.close()  # Close first so Windows can delete the folder.
+            shutil.rmtree(self.folder, ignore_errors=True)
             raise
 
     def render(self, plan, frame=0, size=(270, 480), samples=12, timeout=300):
