@@ -265,8 +265,9 @@ class Pipeline:
                 archive.write(folder / name, name)
             archive.write(Path(__file__).with_name('blender_scene.py'), 'rebuild.py')
             if plan.captions:
-                font = folder / 'fonts' / 'arialbd.ttf'
+                # Same resolution as blender_scene.caption_font_file: a copy in the job folder wins, else the bundled font.
+                font = folder / 'fonts' / 'LiberationSans-Bold.ttf'
                 if not font.is_file():
-                    font = Path('C:/Windows/Fonts/arialbd.ttf')
-                archive.write(font, 'fonts/arialbd.ttf')
+                    font = Path(__file__).with_name('fonts') / 'LiberationSans-Bold.ttf'
+                archive.write(font, 'fonts/LiberationSans-Bold.ttf')
             archive.writestr('animation.config.json', json.dumps(config, indent=2))
