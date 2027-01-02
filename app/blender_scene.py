@@ -282,15 +282,18 @@ def shape_animation(obj, shapes, start, fps):
                     point.interpolation=closest['interpolation']
 
 
+def caption_font_file(folder):
+    # Open SIL OFL font shipped in app/fonts/ and copied to fonts/ in project.zip. Keep this self-contained: it also runs as rebuild.py.
+    for candidate in (Path(folder) / 'fonts' / 'LiberationSans-Bold.ttf', Path(__file__).with_name('fonts') / 'LiberationSans-Bold.ttf'):
+        if candidate.is_file():
+            return candidate
+    raise ValueError('Caption font Liberation Sans Bold is missing')
+
+
 def caption_objects(scene, captions, cameras, fps, folder):
     if not captions:
         return
-    font_file = folder / 'fonts' / 'arialbd.ttf'
-    if not font_file.is_file():
-        font_file = Path('C:/Windows/Fonts/arialbd.ttf')
-    if not font_file.is_file():
-        raise ValueError('Caption font Arial Bold is missing')
-    font = bpy.data.fonts.load(str(font_file))
+    font = bpy.data.fonts.load(str(caption_font_file(folder)))
     font.pack()
     palette = {}
     for name, color in [('Caption white','#ffffff'),('Caption stroke','#000000')]:

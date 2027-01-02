@@ -195,6 +195,8 @@ This is an experimental **reconstruction** tool, not a way to recover an origina
 
 Supported today: primitives, custom meshes, tube curves, text, procedural anatomy assets, textured and per-face materials, bevel/subdivision, parenting, transform / shape-key / material keyframes, camera targets, depth of field, lights, shot cuts, and packed captions.
 
+Captions use **Liberation Sans Bold** (`app/fonts/LiberationSans-Bold.ttf`, SIL Open Font License 1.1, text in `app/fonts/LICENSE-Liberation.txt`). The same file is packed into the `.blend` and shipped as `fonts/LiberationSans-Bold.ttf` in `project.zip`, so captions work on Windows, macOS and Linux without a system font.
+
 **Not supported yet:** skinned rigs, facial animation, imported character assets, physics, image textures, asset search. Characters and complex anatomy remain approximate.
 
 The complex benchmark (a 30 s, seven-shot anatomy short, [notes](docs/SPLINTER-BENCHMARK.md), [frame audit](docs/FRAME-AUDIT.md), [fidelity log](docs/FIDELITY-LOG.md)) builds a full editable scene. It does **not** reach frame-accurate fidelity yet. Third-party reference footage is not included in this repository.
