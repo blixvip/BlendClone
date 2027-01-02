@@ -1,3 +1,4 @@
+import json
 import socket
 
 import pytest
@@ -81,3 +82,27 @@ def test_resolution_failure_reports_unreachable_host(monkeypatch):
     monkeypatch.setattr(media.socket, 'getaddrinfo', fail)
     with pytest.raises(ValueError, match='Could not reach that video host.'):
         validate_url('https://youtube.com/watch?v=test')
+
+
+def probe_with(monkeypatch, avg_frame_rate=None, r_frame_rate=None):
+    video = {'codec_type': 'video', 'width': 640, 'height': 480, 'duration': '2.0'}
+    if avg_frame_rate is not None:
+        video['avg_frame_rate'] = avg_frame_rate
+    if r_frame_rate is not None:
+        video['r_frame_rate'] = r_frame_rate
+    payload = json.dumps({'streams': [video], 'format': {'duration': '2.0'}})
+    monkeypatch.setattr(media, 'run', lambda *args, **kwargs: payload)
+    return media.probe('clip.webm')['fps']
+
+
+def test_zero_avg_frame_rate_falls_back_to_r_frame_rate(monkeypatch):
+    assert probe_with(monkeypatch, avg_frame_rate='0/0', r_frame_rate='25/1') == 25.0
+
+
+def test_missing_frame_rates_fall_back_to_24(monkeypatch):
+    assert probe_with(monkeypatch, avg_frame_rate='0/0', r_frame_rate='0/0') == 24.0
+    assert probe_with(monkeypatch) == 24.0
+
+
+def test_ntsc_frame_rate_is_read_exactly(monkeypatch):
+    assert probe_with(monkeypatch, avg_frame_rate='30000/1001', r_frame_rate='30000/1001') == pytest.approx(29.97, abs=0.01)
