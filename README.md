@@ -130,7 +130,13 @@ More detail: [all docs](docs/README.md) · [Architecture](docs/ARCHITECTURE.md) 
 .\start.ps1
 ```
 
-This creates `.venv` if needed, starts the app at **http://127.0.0.1:4331** and opens your browser.
+macOS / Linux:
+
+```bash
+./start.sh
+```
+
+This creates `.venv` if needed, starts the app at **http://127.0.0.1:4331** and opens your browser. Server logs go to `logs/`.
 
 Manual setup:
 
@@ -138,6 +144,12 @@ Manual setup:
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .venv\Scripts\python.exe -m uvicorn app.server:app --host 127.0.0.1 --port 4331
+```
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock.txt
+.venv/bin/python -m uvicorn app.server:app --host 127.0.0.1 --port 4331
 ```
 
 | Variable | Default | Purpose |
@@ -154,6 +166,16 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe scripts\browser_check.py      # UI at 5 widths (app must be running)
 .venv\Scripts\python.exe scripts\fidelity_selftest.py  # fidelity scorer sanity check
 .venv\Scripts\python.exe scripts\ai_check.py           # optional live planner run (uses account allowance)
+```
+
+macOS / Linux:
+
+```bash
+.venv/bin/python -m pytest -q                 # full test suite
+.venv/bin/python scripts/renderer_check.py    # renders the synthetic ball drop in Blender
+.venv/bin/python scripts/browser_check.py     # UI at 5 widths (app must be running)
+.venv/bin/python scripts/fidelity_selftest.py # fidelity scorer sanity check
+.venv/bin/python scripts/ai_check.py          # optional live planner run (uses account allowance)
 ```
 
 `scripts\showcase.py` re-renders the gallery scenes and rebuilds the README media (needs Blender + FFmpeg).

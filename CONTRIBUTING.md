@@ -17,7 +17,9 @@ You don't need Blender, FFmpeg or a ChatGPT account: the test suite mocks them.
 
 ## Details
 
-1. `py -3.12 -m venv .venv && .venv\Scripts\python.exe -m pip install -r requirements.lock.txt`
+1. Install into `.venv`:
+   - Windows: `py -3.12 -m venv .venv && .venv\Scripts\python.exe -m pip install -r requirements.lock.txt`
+   - macOS/Linux: `python3.12 -m venv .venv && .venv/bin/python -m pip install -r requirements.lock.txt`
 2. Make the change. Keep the model's output declarative: new capabilities go into `app/models.py` (contract) and `app/blender_scene.py` (compiler), never into executed model text.
 3. Add or update tests under `tests/`, then run `python -m pytest`.
 4. If rendering changed, run `scripts/renderer_check.py`; if the UI changed, run `scripts/browser_check.py`.
